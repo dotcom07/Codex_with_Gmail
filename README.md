@@ -96,8 +96,11 @@ GMAIL_CODEX_JOB_TIMEOUT=1800
 # GMAIL_CODEX_CODEX_MODEL=
 ```
 
-Store the Gmail app password in Keychain. Replace the address and password with
-your real values, but do not commit them anywhere:
+Create a Gmail app password from Google Account settings:
+<https://myaccount.google.com/apppasswords>
+
+Store that Gmail app password in Keychain. Replace the address and password
+with your real values, but do not commit them anywhere:
 
 ```bash
 security add-generic-password \
