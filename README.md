@@ -41,6 +41,7 @@ codex login
 
 - Codex Python SDK installed from the official Codex repository:
   <https://github.com/openai/codex/tree/main/sdk/python>
+- The bundled `finish-email` skill installed locally.
 
 The SDK README currently documents this source install flow:
 
@@ -49,6 +50,20 @@ git clone https://github.com/openai/codex.git
 cd codex/sdk/python
 uv sync
 source .venv/bin/activate
+```
+
+Install the bundled `finish-email` skill into your local Codex skills folder:
+
+```bash
+mkdir -p ~/.codex/skills
+rsync -a skills/finish-email/ ~/.codex/skills/finish-email/
+chmod +x ~/.codex/skills/finish-email/scripts/send_finish_email.py
+```
+
+The agent calls this local script after each Codex job:
+
+```text
+~/.codex/skills/finish-email/scripts/send_finish_email.py
 ```
 
 ## Setup
